@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stipple Lines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- canvas -->
+  <main class="stage" id="stage">
+    <div class="paper" id="paper">
+      <i class="mark tl"></i><i class="mark tr"></i><i class="mark bl"></i><i class="mark br"></i>
+      <canvas id="view" aria-label="Preview"></canvas>
+      <canvas id="compare" class="compare" hidden aria-hidden="true"></canvas>
+      <span class="compare-tag" id="compareTag" hidden>Original</span>
+      <span class="stat mono" id="stat"></span>
+    </div>
+  </main>
+
+  <!-- left: effect list -->
+  <section class="panel panel-left" id="left" aria-label="Effects">
+    <button class="dock" type="button" tabindex="-1"></button>
+    <header class="panel-head">
+      <button class="icon-btn grab" data-drag="left" title="Drag to move · double-click to reset" aria-label="Move panel"></button>
+      <h2>Browse</h2>
+      <button class="icon-btn" id="leftToggle" title="Collapse panel" aria-label="Collapse panel" aria-expanded="true"></button>
+    </header>
+    <div class="panel-body">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="pattern" aria-selected="true">Pattern</button>
+        <button role="tab" data-tab="shapes" aria-selected="false">Shapes</button>
+        <button role="tab" data-tab="textures" aria-selected="false">Textures</button>
+        <i class="tabs-ind" aria-hidden="true"></i>
+      </div>
+      <ul class="fx-list" id="fxList" role="listbox" aria-label="Pattern effects"></ul>
+      <div class="empty" id="emptyTab" hidden>
+        <p>Nothing here yet</p>
+        <span class="mono" id="emptyCopy">Shape effects are on the way</span>
+      </div>
+      <footer class="credit mono">@ delvsioneys</footer>
+    </div>
+  </section>
+
+  <!-- right: settings -->
+  <section class="panel panel-right away" id="right" aria-label="Settings" aria-hidden="true">
+    <header class="panel-head">
+      <button class="icon-btn grab" data-drag="right" title="Drag to move · double-click to reset" aria-label="Move panel"></button>
+      <h2 id="rightTitle">Adjust</h2>
+      <button class="icon-btn" id="rightToggle" title="Close (Esc)" aria-label="Close settings"></button>
+    </header>
+    <div class="panel-body" id="settings"></div>
+  </section>
+
+  <!-- bottom toolbar -->
+  <nav class="toolbar" aria-label="Tools">
+    <div class="tgroup">
+      <button class="tbtn" id="undo" title="Undo (⌘Z)" aria-label="Undo"></button>
+      <button class="tbtn" id="redo" title="Redo (⇧⌘Z)" aria-label="Redo"></button>
+    </div>
+    <div class="tgroup src">
+      <button class="src-tile" id="srcTile" title="Current image · click to replace" aria-label="Replace image"><img id="srcImg" alt=""></button>
+      <button class="src-add" id="srcAdd" title="Add an image (PNG, JPG or SVG)" aria-label="Add image"></button>
+    </div>
+    <div class="tgroup">
+      <button class="tbtn" id="shuffle" title="Randomize (R) · Shift-click to randomize settings" aria-label="Randomize"></button>
+      <button class="tbtn" id="peek" title="Hold to compare with the original (C)" aria-label="Compare with original"></button>
+    </div>
+  </nav>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
+
+  <!-- hover preview for the effect list -->
+  <aside class="peek-card" id="peekCard" aria-hidden="true">
+    <div class="peek-frame"><canvas id="peekCanvas"></canvas></div>
+    <p class="peek-name" id="peekName"></p>
+    <p class="peek-desc" id="peekDesc"></p>
+  </aside>
+
+  <div class="dropzone" id="dropzone" hidden><span class="mono">Drop an image</span></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/effects/stipple.js"></script>
+  <script src="js/effects/quad.js"></script>
+  <script src="js/effects/circuit.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
