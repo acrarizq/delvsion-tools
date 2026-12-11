@@ -104,7 +104,7 @@
   FX.primResult = (W, H, bg, prims, info) => ({
     W, H, info,
     draw(g, s){
-      g.save(); g.setTransform(s,0,0,s,0,0); g.fillStyle = bg; g.fillRect(0,0,W,H);
+      g.save(); g.setTransform(s,0,0,s,0,0); if(bg){ g.fillStyle = bg; g.fillRect(0,0,W,H); }
       for(const q of prims){
         if(q.t==="path"){ const p2 = new Path2D(q.d); if(q.fill){ g.fillStyle=q.fill; g.fill(p2); } if(q.stroke){ g.strokeStyle=q.stroke; g.lineWidth=q.sw; g.lineCap="round"; g.lineJoin="round"; g.stroke(p2); } continue; }
         g.beginPath();
@@ -116,7 +116,7 @@
       g.restore();
     },
     svg(){
-      const f = FX.f2, o = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`, `<rect width="${W}" height="${H}" fill="${bg}"/>`];
+      const f = FX.f2, o = [`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`]; if(bg) o.push(`<rect width="${W}" height="${H}" fill="${bg}"/>`);
       const paint = q => `fill="${q.fill||"none"}"` + (q.stroke ? ` stroke="${q.stroke}" stroke-width="${f(q.sw)}"` : "");
       for(const q of prims){
         if(q.t==="rect") o.push(`<rect x="${f(q.x)}" y="${f(q.y)}" width="${f(q.w)}" height="${f(q.h)}"${q.rx>0.01?` rx="${f(q.rx)}"`:""} ${paint(q)}/>`);

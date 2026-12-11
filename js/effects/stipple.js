@@ -127,7 +127,7 @@
       draw(g, s){
         const cw = Math.round(W*s), ch = Math.round(H*s);
         g.save(); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation="source-over"; g.globalAlpha=1;
-        g.fillStyle = p.bg; g.fillRect(0,0,cw,ch); g.scale(s,s);
+        if(!p._nobg){ g.fillStyle = p.bg; g.fillRect(0,0,cw,ch); } g.scale(s,s);
         if(p.lines){
           g.fillStyle = p.lc;
           for(const l of lines) horiz ? g.fillRect(0, l.c-lw/2, W, lw) : g.fillRect(l.c-lw/2, 0, lw, H);
@@ -150,7 +150,7 @@
         if(p.multiply) defs.push(`<style>.d{mix-blend-mode:multiply}</style>`);
         if(p.grain){ const st = p.grainst; defs.push(`<filter id="grain" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="${F(0.85/u)}" numOctaves="2" seed="4" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.08  ${F(3.2*st)} 0 0 0 ${F(-1.25*st)}" result="dk"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 ${F(-3*st)} 0 0 ${F(1.2*st)}" result="lt"/><feMerge result="n"><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge><feComposite in="n" in2="SourceGraphic" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter>`); }
         if(defs.length) o.push(`<defs>${defs.join("")}</defs>`);
-        o.push(`<rect width="${W}" height="${H}" fill="${p.bg}"/>`);
+        if(!p._nobg) o.push(`<rect width="${W}" height="${H}" fill="${p.bg}"/>`);
         if(p.lines){
           o.push(`<g fill="${p.lc}">`); for(const l of lines) o.push(horiz ? `<rect x="0" y="${F(l.c-lw/2)}" width="${W}" height="${F(lw)}"/>` : `<rect x="${F(l.c-lw/2)}" y="0" width="${F(lw)}" height="${H}"/>`); o.push(`</g>`);
           if(p.ticks){ o.push(`<g fill="#5a5a5a" fill-opacity=".35">`); for(const l of lines) for(const t of l.ticks) o.push(horiz ? `<rect x="${F(t)}" y="${F(l.c-0.6*u)}" width="${F(2.5*u)}" height="${F(1.2*u)}"/>` : `<rect x="${F(l.c-0.6*u)}" y="${F(t)}" width="${F(1.2*u)}" height="${F(2.5*u)}"/>`); o.push(`</g>`); }
@@ -163,5 +163,5 @@
     };
   }
 
-  FX.effects.push({ id:"stipple", name:"Stipple lines", tag:"Lines", desc:"Dots and dashes threaded along lines", defs, presets, build, seed:1337 });
+  FX.effects.push({ id:"stipple", name:"Stipple", layerName:"Stipple lines", tag:"Lines", desc:"Dots and dashes threaded along lines", defs, presets, build, seed:1337 });
 })();

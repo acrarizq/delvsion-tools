@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stipple Lines</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
@@ -26,7 +27,7 @@
     <button class="dock" type="button" tabindex="-1"></button>
     <header class="panel-head">
       <button class="icon-btn grab" data-drag="left" title="Drag to move · double-click to reset" aria-label="Move panel"></button>
-      <h2>Browse</h2>
+      <button type="button" class="brand" id="brand" title="Stipple Lines · delvsioneys" aria-label="DLV"></button>
       <button class="icon-btn" id="leftToggle" title="Collapse panel" aria-label="Collapse panel" aria-expanded="true"></button>
     </header>
     <div class="panel-body">
@@ -41,7 +42,10 @@
         <p>Nothing here yet</p>
         <span class="mono" id="emptyCopy">Shape effects are on the way</span>
       </div>
-      <footer class="credit mono">@ delvsioneys</footer>
+      <footer class="credit mono">
+        <div class="credit-row"><span id="updated">Last updated</span><i class="status" id="status" title="Up to date" aria-hidden="true"></i></div>
+        <div class="credit-row"><span>@ delvsioneys</span></div>
+      </footer>
     </div>
   </section>
 
@@ -54,6 +58,20 @@
     </header>
     <div class="panel-body" id="settings"></div>
   </section>
+
+  <!-- layers: shows up with the settings panel -->
+  <section class="panel panel-layers away" id="layers" aria-label="Layers" aria-hidden="true">
+    <button class="dock" type="button" tabindex="-1" title="Open Layers" aria-label="Open Layers panel"></button>
+    <header class="panel-head">
+      <button class="icon-btn grab" data-drag="layers" title="Drag to move · double-click to reset" aria-label="Move panel"></button>
+      <h2>Layer</h2>
+      <button class="icon-btn" id="layersToggle" title="Collapse layers" aria-label="Collapse layers panel" aria-expanded="true"></button>
+    </header>
+    <div class="panel-body"><ol class="layer-list" id="layerList" aria-label="Layers, top first"></ol></div>
+  </section>
+
+  <!-- shared dropdown menu -->
+  <div class="menu" id="moreMenu" role="menu" hidden></div>
 
   <!-- bottom toolbar -->
   <nav class="toolbar" aria-label="Tools">
@@ -69,6 +87,7 @@
       <button class="tbtn" id="shuffle" title="Randomize (R) · Shift-click to randomize settings" aria-label="Randomize"></button>
       <button class="tbtn" id="peek" title="Hold to compare with the original (C)" aria-label="Compare with original"></button>
     </div>
+    <div class="tgroup zoom-pct"><button type="button" class="tbtn mono" id="zoomPct" title="Reset zoom (⇧1 · double-click the canvas)">100%</button></div>
   </nav>
   <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
 

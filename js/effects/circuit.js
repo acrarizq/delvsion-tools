@@ -144,7 +144,7 @@
           }
         }
       }
-      return FX.primResult(W, H, p.bg, prims, `${pixels.length} pixels`);
+      return FX.primResult(W, H, p._nobg ? null : p.bg, prims, `${pixels.length} pixels`);
     }
   FX.effects.push({ id:"circuit", name:"Circuit", tag:"Pixels", desc:"Pixels crossed by arrow routes and traces", defs, presets, build, seed:7 });
 })();

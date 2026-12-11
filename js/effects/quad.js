@@ -63,7 +63,7 @@
         } else leaf(x, y, s, st.mean);
       };
       for(let r=0;r<rows;r++) for(let c=0;c<p.cols;c++) split(ox+c*S, oy+r*S, S, 0);
-      return FX.primResult(W, H, p.bg, prims, `${prims.filter(q=>q.t==="rect").length} cells`);
+      return FX.primResult(W, H, p._nobg ? null : p.bg, prims, `${prims.filter(q=>q.t==="rect").length} cells`);
     }
   FX.effects.push({ id:"quad", name:"Quadtree", tag:"Grid", desc:"Squares that split where the image is dark", defs, presets, build, seed:2024 });
 })();
